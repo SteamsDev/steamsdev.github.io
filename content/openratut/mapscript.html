@@ -9,7 +9,7 @@
 <body>
     <div id="container">
         <div id="header">
-            <h1>Devon Fair's e-Portfilio</h1>
+            <h1>Devon Fair's e-Portfolio</h1>
         </div>
         <div id="sidebar">
             <h3><a href="../../index.html">Home</a></h3>
@@ -64,7 +64,7 @@
             <p>The Lua script will be our primary focus during this part of the tutorial, but we should also look at the two YAML files. We'll be referring back to these often when making our script, especially the map file.</p>
             <p>Extract the archive to a spot on your hard drive and then open the map file. You should see a bunch of things it:</p>
             <img src="./images/mapcontentsone.png" width="400" />
-            <p>THe stuff at the top is map information. You're free to put your name (or username) in the Author spot, but the rest should stay unmodified (since all if it is being read by the mod and modifications could result in the game crashing).</p>
+            <p>The stuff at the top is map information. You're free to put your name (or username) in the Author spot, but the rest should stay unmodified (since all of it is being read by the mod and modifications could result in the game crashing).</p>
             <p>The spot below is what we should look at next. These are the defined players on the map (be they computer-controlled, human-controlled, or neither). I've highlighted the two that were added to the map for scripting purposes:</p>
             <img src="./images/mapcontentstwo.png" width="300" />
             <p>Let's talk about both of them.</p>
@@ -78,9 +78,9 @@
             <p>Each actor has specific properties associated with them. Specifically each actor has a <b>name, owner, location, and type</b>, all of which are displayed both in the YAML file as well as in the map editor:</p>
             <img src="./images/actorfeaturescompare.png" />
             <p>Actors are essential to the functionality to the map. This small(ish) map only has about 70 or so actors, but some maps (especially larger and more complicated ones) will likely have more than 200, 500, or in rare cases even 1000 actors, each of which play their role through custom rules and game scripts. Get ready for a ride when you get into more complicated maps as it can be a tedious process placing all of those actors...</p>
-            <p>Back to the YAML file, the only other thing to note is the rules section at the bottom. This is usually just one line of code linline to a separate ruels file (as seen here) or a set of rules plopped in at the bottom of the map to change specific OpenRA rules.</p>
+            <p>Back to the YAML file, the only other thing to note is the rules section at the bottom. This is usually just one line of code linked to a separate rules file (as seen here) or a set of rules plopped in at the bottom of the map to change specific OpenRA rules.</p>
             <img src="./images/mapyamlrules.png" />
-            <p>If we take a look at the <b>rules</b> file included in our map, there we can see that the only rule we have in place is a link to the map script we're using. This is nothing too special, but you can also define your own rules to omit or include units, chimotange the amount of starting money, whether or not random crates spawn, among other things. That RA camapign rules file that's listed before our rules file goes more in-depth, so you can check that out by going to the <a href="https://github.com/OpenRA/OpenRA"><b>OpenRA Github</b></a> or your own OpenRA installation and going to <code>mods -> ra -> rules</code> and clicking on <code>campaign-rules.yaml</code>. If you're on Linux, you're better off using the Github since the AppImage is kind of not intended to be pried into...</p>
+            <p>If we take a look at the <b>rules</b> file included in our map, there we can see that the only rule we have in place is a link to the map script we're using. This is nothing too special, but you can also define your own rules to omit or include units, change the amount of starting money, whether or not random crates spawn, among other things. That RA campaign rules file that's listed before our rules file goes more in-depth, so you can check that out by going to the <a href="https://github.com/OpenRA/OpenRA"><b>OpenRA Github</b></a> or your own OpenRA installation and going to <code>mods -> ra -> rules</code> and clicking on <code>campaign-rules.yaml</code>. If you're on Linux, you're better off using the Github since the AppImage is kind of not intended to be pried into...</p>
             <img src="./images/rulescontents.png" />
             <p>So, how does all this relate to the plan we're making? Well, first we need to lay out what we want to happen - who we want to win, what we want to happen on a given part of the map, and if there's any preconditions we want to address. In this case, we already know just by looking at the map that:</p>
             <ul>
@@ -100,11 +100,11 @@
             <img src="./images/addobjective.png" width="400" />
             <p>We should also add some functions that we will use to spawn reinforcements in the future. This will come more into play in the net chapter.</p>
             <img src="./images/blankreinforce.png" />
-            <p>Finally for this section, we're going to need to mark the objective as completed when the player has done their task. Remember that to mark an objective as complete, we can use the <b>MarkCompletedObjective</b> function after specifying a player. We can add this to the <code>Tick</code> section so that it checks this condition every frame, and since out condition is thal all of Red's forces need to be eliminated, we can use the <b>HasNoRequiredUnits</b> function to specify that. When all is set and done, the <code>Tick</code> part should look like this:</p>
+            <p>Finally for this section, we're going to need to mark the objective as completed when the player has done their task. Remember that to mark an objective as complete, we can use the <b>MarkCompletedObjective</b> function after specifying a player. We can add this to the <code>Tick</code> section so that it checks this condition every frame, and since out condition is that all of Red's forces need to be eliminated, we can use the <b>HasNoRequiredUnits</b> function to specify that. When all is set and done, the <code>Tick</code> part should look like this:</p>
             <img src="./images/tickone.png" />
-            <p>Alternatively, we should mark the objective as Failed if the blue player loses all their units and buildings. We can place this underneath the previous command we gave and swap the <b>MarkCompletedObjective</b> function for the <b>MarkFailedObjective</b> function. That way, it will fail theb player if they lose all their stuff instead of the enemy. Once done, your code should look like this:</p>
+            <p>Alternatively, we should mark the objective as Failed if the blue player loses all their units and buildings. We can place this underneath the previous command we gave and swap the <b>MarkCompletedObjective</b> function for the <b>MarkFailedObjective</b> function. That way, it will fail the player if they lose all their stuff instead of the enemy. Once done, your code should look like this:</p>
             <img src="./images/ticktwo.png" width="400" />
-            <p>Congratulations! Our map is now functional! Fell free to jump back into the game and test it out. Try taking out the red player out and see what happens, and then try being an idiot and getting taken out yourself and see what happens. If you catch any errors, make sure to iron them out before contiunuing, because we'll bne adding more to it as we move forward, and having a functional map throughout is the most important thing for this tutorial, so remember to playtest often.</p>
+            <p>Congratulations! Our map is now functional! Feel free to jump back into the game and test it out. Try taking out the red player out and see what happens, and then try being an idiot and getting taken out yourself and see what happens. If you catch any errors, make sure to iron them out before continuing, because we'll be adding more to it as we move forward, and having a functional map throughout is the most important thing for this tutorial, so remember to playtest often.</p>
             <p>Alright, time to get more involved! Let's talk about player taskforces and reinforcements!</p>
             <br />
             <h3 id="players">Creating Player Taskforces</h3>
@@ -112,7 +112,7 @@
             <p>First, let's go back into the map editor and see what units we want to use. Go to the Actors tab and hover over a unit to see its type.</p>
             <img src="./images/onetank.png" width="300" /><br />
             <img src="./images/twotank.png" width="300" />
-            <p>The <b>Light Tank</b> and <b>Medium Tank</b> in Red Alert are Allied units. These should work for what we need. Make a note of their type, as we will be using these in out script. We can also used the Ranger (also an Allied unit) if we want some anti-personnel vehiclews in our reinforcement:</p>
+            <p>The <b>Light Tank</b> and <b>Medium Tank</b> in Red Alert are Allied units. These should work for what we need. Make a note of their type, as we will be using these in our script. We can also used the Ranger (also an Allied unit) if we want some anti-personnel vehicles in our reinforcement:</p>
             <img src="./images/jeeptype.png" width="300" />
             <p>Let's create our list of vehicles as a separate variable for easier access. Add a list to your function that will list out all the vehicles that will be in the taskforce, like this:</p>
             <img src="./images/blueunits.png" width="400" />
@@ -133,7 +133,7 @@
             <img src="./images/reinforcetwoactual.png" width="650" />
             <p><i>Now</i> we're finished. Go ahead and add the function into <code>WorldLoaded</code> so that it loads up when the map does:</p>
             <img src="./images/addbluefunction.png" width="600" />
-            <p>Save your changes here and then go back and test the map out. With any luck the tas forces you just implemented shopuld spawn as soon as you enter the villages from the player side of the map. If they don't (or if they spawn too soon) adjust the WDist number in the proximity trigger, or if the function doesn't work, go back and check the script for errors. After that, we're good to move on to the next part of this tutorial.</p>
+            <p>Save your changes here and then go back and test the map out. With any luck the taskforces you just implemented should spawn as soon as you enter the villages from the player side of the map. If they don't (or if they spawn too soon) adjust the WDist number in the proximity trigger, or if the function doesn't work, go back and check the script for errors. After that, we're good to move on to the next part of this tutorial.</p>
             <h3 id="enemies">Creating Enemy Taskforces</h3>
             <p>Now for the less fun part: making the enemy produce its own units. As long as a bot has a factory available that can produce the necessary units and the necessary cash, it will produce the units from the factory and give  them whatever orders we tell them to in the script (at least in our case, where we're using single-queue production). This is our first time dabbling with production queues, so let's take this one step at a time.</p>
             <p>First, let's figure out what we want our bot to produce. We'll want both an infantry taskforce and a vehicle taskforce, so the bot can produce from both the barracks and war factory. Let's look at our options in the map editor:</p>
@@ -152,10 +152,10 @@
             <p>Notice that we're checking to see if the actor is <b><i>not</i></b> destroyed rather than the opposite. That's because we need the code to run <i>only</i> if we have production capabilities, so if the actor is destroyed, we need our code to ignore the production part. This is the most efficient way to do it, but there are other ways as well.</p>
             <p>Now we can actually tell the bot to produce some actors. Inside the <b>if</b> statement, add a <code>Build</code> command that will produce some units for us:</p>
             <img src="./images/buildone.png" width="400" />
-            <p>Now we need to define a function to tell the units what to do after they're produced. This gets into something I'll talk baout more in Advanced Tips and Tricks, but I'll show you what to put down for your first script:</p>
+            <p>Now we need to define a function to tell the units what to do after they're produced. This gets into something I'll talk about more in Advanced Tips and Tricks, but I'll show you what to put down for your first script:</p>
             <img src="./images/buildtwo.png" width="400" />
             <p>All we're really doing is telling each unit to attack the nearest enemy, and they'll likely keep doing it after we tell them to since it's the only order they've been given. We'll talk more about <code>Utils.Do</code> when we get to the next chapter.</p>
-            <p>One last thing: We want the bot to keep producting units once every little while. Let's add a timer that will jump to the start of the function once it expires. We'll use <code>Trigger.AfterDelay</code> for this, with the delay being one and a half minutes:</p>
+            <p>One last thing: We want the bot to keep producing units once every little while. Let's add a timer that will jump to the start of the function once it expires. We'll use <code>Trigger.AfterDelay</code> for this, with the delay being one and a half minutes:</p>
             <img src="./images/redunitsdelay.png" width="600" />
             <p>That should be everything! Add the function to <b>WorldLoaded</b> in the same way as the <code>MakeBlueUnits</code> function, then save and test your map. If you find that the enemy is coming too early, you can also set up a delay in <b>WorldLoaded</b> before the red player starts producing units. You could also shorten the time between when the red player producesd units or add other units to the taskforces, although keep in mind that adding units that the player can't produce to the taskforces could cause the script to get messed up or the taskforce to just not be built. There are hierarchy trees online that you can look up if you don't know what units can be built by what sides.</p>
             <p>We're almost done! One last section to go before we add the finishing touches.</p>
@@ -163,19 +163,19 @@
             <p>Now we want to add a little more personality to our map, and the best way of doing that is adding some dialogue to tell the player what to do, when reinforcements arrive, and so on. This is where we get into the Media library at long last.</p>
             <p>Let's jump back to the start of the script and a line just below the <b>AddPrimaryObjective</b> line. Here we'll tell the player what they need to do:</p>
             <img src="./images/dialogueobjective.png" width="600" />
-            <p>We should also add some to let the playuer know that reinforcements have arrived:</p>
+            <p>We should also add some to let the player know that reinforcements have arrived:</p>
             <img src="./images/dialoguereinforce.png" width="600" />
-            <p>And finally, we should add some to the <b>Tick</b> function to tell the playuer when they've completed (or failed) the objective:</p>
+            <p>And finally, we should add some to the <b>Tick</b> function to tell the player when they've completed (or failed) the objective:</p>
             <img src="./images/dialoguetick.png" width="600" />
             <p>That was easy! Now when you load up and test your map, you should get dialogue for when the player wins, loses, when the reinforcements arrive, and at the start of the mission. Dialogue isn't strictly necessary, but great to expand the story of a campaign, provide tips for the player, lay out map objectives, among other things. If you want to make a good map, get used to using <b>Media.DisplayMessage</b> a lot.</p>
             <h3 id="finish">Finishing Touches</h3>
             <p>Alright, we're on the last stretch! Let's do a little bit of code cleanup and general maintenance before we're done. This will usually help in the long term when we publish our map.</p>
             <p>First, remember that function we made for the red taskforces so that they could do stuff on their own? Doesn't it annoy you that they're just the same function copy-pasted from one another? Well, there's a way to address that. We'll make a single function just after WorldLoaded that takes in an array of units and assigns the Hunt command to each unit. It should look like this:</p>
             <img src="./images/unithunt.png" width="400" />
-            <p>Now we can take all that messy code and replace it with the function we just created. Remember to not include the usual parentheses as it can mess up out map pretty quick (I've been burned by that more than once...)</p>
+            <p>Now we can take all that messy code and replace it with the function we just created. Remember to not include the usual parentheses as it can mess up our map pretty quick (I've been burned by that more than once...)</p>
             <img src="./images/consolidate.png" width="400" />
             <p>Ah, much better! This <b>UnitHunt</b> function is universally useful for thing like shellmaps (like the one for RA), singleplayer mission maps, and other things. Feel free to copy it and use it with every map you make.</p>
-            <p>One other thing we can do is add comments. In Lua, this is done with a couple dashes (<code>--</code>) or you can do a multi-line comment with some brackets aded to it Z(<code>--[[ {add stuff here} ]]--</code>). Let's do that and add our name and the name of the map to the top of the file:</p>
+            <p>One other thing we can do is add comments. In Lua, this is done with a couple dashes (<code>--</code>) or you can do a multi-line comment with some brackets aded to it (<code>--[[ {add stuff here} ]]--</code>). Let's do that and add our name and the name of the map to the top of the file:</p>
             <img src="./images/comments.png" width="400" />
             <p>You can also add your own comments describing what your code does, like for a specific function, but we're not going to go into that here.</p>
             <h3 id="packitup">Packing It Up</h3>
@@ -184,10 +184,10 @@
             <img src="./images/zipup.png" width="400" />
             <p>If you have 7-Zip, you can add it to an archive with some more advanced features built-in (though I tend to not mess with them):</p>
             <img src="./images/sevenz.PNG" width="400" />
-            <p>Your map is ready to be shared! Once you've got it packed up, you can districute it in a number of different ways. My personal favorites are to send it through <a href="https://discord.com/">Discord</a> or <a href="https://github.com/">Github</a>, but OpenRA also has a dedicated map-sharing site called the <a href="https://resource.openra.net/">OpenRA Resource Center</a>, which allows you to filter maps for a specific game (like RA, TD, and D2K). Each of these require an account for you to use, but all of them are great options.</p>
+            <p>Your map is ready to be shared! Once you've got it packed up, you can distribute it in a number of different ways. My personal favorites are to send it through <a href="https://discord.com/">Discord</a> or <a href="https://github.com/">Github</a>, but OpenRA also has a dedicated map-sharing site called the <a href="https://resource.openra.net/">OpenRA Resource Center</a>, which allows you to filter maps for a specific game (like RA, TD, and D2K). Each of these require an account for you to use, but all of them are great options.</p>
             <img src="./images/resourcecenter.png" width="800" />
             <p>You can also use a USB drive or even a CD if you want something physical. The small file size makes it easy to share pretty much everywhere.</p>
-            <p>At this point, the tutorial is pretty much done. However, I am going to go into more detail into specific OpenRA scripting techniques (such as more advanced AI, scripted events, useful features, etc), so if you want to get better at mission-making feel free to continue on to the last section and see what makes scripting in OpenRA that much morte special compared to the games they were based on. And of course, happy scripting!</p>
+            <p>At this point, the tutorial is pretty much done. However, I am going to go into more detail into specific OpenRA scripting techniques (such as more advanced AI, scripted events, useful features, etc), so if you want to get better at mission-making feel free to continue on to the last section and see what makes scripting in OpenRA that much more special compared to the games they were based on. And of course, happy scripting!</p>
         </div>
     </div>
 
