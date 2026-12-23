@@ -3,3 +3,4 @@ Disallow: ./content/openratut/images
 Disallow: ./content/iriswar/images
 Disallow: ./content/searchengine/
 Disallow: root/
+Disallow: .well-known/
